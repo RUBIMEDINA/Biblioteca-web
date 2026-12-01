@@ -1,42 +1,51 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import ProtectedRoute from './components/ProtectedRoute';
 import Login from './pages/Login';
-import Register from './pages/Register';
+import Registro from './pages/Registro';
 import Catalogo from './pages/Catalogo';
+import AdminPanel from './pages/AdminPanel';
 import MisPrestamos from './pages/MisPrestamos';
-import AdminDashboard from './pages/AdminDashboard';
+import SolicitarPrestamo from './pages/SolicitarPrestamo';
 
 function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
         <Routes>
+          {/* Rutas Públicas */}
           <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
+          <Route path="/registro" element={<Registro />} />
 
-          {/* Rutas USER + ADMIN */}
-          <Route path="/" element={
-            <ProtectedRoute allowedRoles={['USER','ADMIN']}>
+          {/* Rutas Protegidas (Cualquier usuario logueado) */}
+          <Route path="/" element={<Navigate to="/catalogo" replace />} />
+          <Route path="/catalogo" element={
+            <ProtectedRoute allowedRoles={['USER', 'ADMIN']}>
               <Catalogo />
             </ProtectedRoute>
           } />
+          <Route path="/solicitar-prestamo/:id" element={
+            <ProtectedRoute allowedRoles={['USER', 'ADMIN']}>
+              <SolicitarPrestamo />
+            </ProtectedRoute>
+          } />
           <Route path="/mis-prestamos" element={
-            <ProtectedRoute allowedRoles={['USER','ADMIN']}>
+            <ProtectedRoute allowedRoles={['USER', 'ADMIN']}>
               <MisPrestamos />
             </ProtectedRoute>
           } />
-
-          {/* Solo ADMIN */}
           <Route path="/admin" element={
             <ProtectedRoute allowedRoles={['ADMIN']}>
-              <AdminDashboard />
+              <AdminPanel />
             </ProtectedRoute>
           } />
+
+          {/* Ruta por defecto (Redirige al login si no existe) */}
+          <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>
-  ); //   
+  );
 }
 
-export default App; 
+export default App;

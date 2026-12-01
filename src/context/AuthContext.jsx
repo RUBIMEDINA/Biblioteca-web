@@ -9,8 +9,10 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    // Al cargar la app, revisamos si hay sesión guardada
     const storedToken = localStorage.getItem('user_token');
     const storedUser = localStorage.getItem('user_data');
+    
     if (storedToken && storedUser) {
       setToken(storedToken);
       setUser(JSON.parse(storedUser));
@@ -19,9 +21,13 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const login = async (email, password) => {
+    // Hacemos la petición a la API real
     const { data } = await apiClient.post('/auth/login', { email, password });
+    
+    // Guardamos en localStorage
     localStorage.setItem('user_token', data.token);
     localStorage.setItem('user_data', JSON.stringify(data.user));
+    
     setToken(data.token);
     setUser(data.user);
     return data;
