@@ -1,16 +1,17 @@
-# React + Vite
+# Biblioteca Web - Proyecto A2
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación web para la gestión de biblioteca universitaria.
 
-Currently, two official plugins are available:
+## Tecnologías
+- React + Vite
+- React Router DOM
+- Axios (Doble JWT)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Enlaces
+- **Despliegue:** [https://biblioteca-web-5ntc.onrender.com/login]
+- **Figma:** [https://www.figma.com/design/M500KEUQ9tBy8MFJbzse1R/Untitled?node-id=0-1&p=f&t=u5MXN2bskadUs7NM-0]
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Variables de Entorno
+Crea un archivo `.env` con:
+VITE_API_URL=https://proyecto-idgs9-v1.onrender.com/api
+VITE_API_APP_TOKEN=utr-idgs9-equipo-a2-e5c8c68e1ca5dad6c7185308 
